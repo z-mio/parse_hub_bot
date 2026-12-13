@@ -1639,7 +1639,7 @@ wheels = [
 
 [[package]]
 name = "parsehub"
-version = "2.4.10"
+version = "2.4.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -1666,9 +1666,9 @@ dependencies = [
     { name = "xhshow" },
     { name = "yt-dlp", extra = ["default"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/ff/8329ae381eda2004d825d6110b7aa964137c127be39c2381eb20538e906f/parsehub-2.4.10.tar.gz", hash = "sha256:4a90471cb13265e1ab1797dbaa521aef7908d289ba2ab4a54b9f23c6d7e9acbf", size = 136265, upload-time = "2026-12-12T17:53:37.465Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/2c/2f53ab9f968723104bda9a4910d184665440a59c68166c3e022da7b96370/parsehub-2.4.11.tar.gz", hash = "sha256:52200b129cb5b09de43ac4b1f7418eda4e8843ea3b0b2bfae905b6ce7b5d9dc6", size = 136539, upload-time = "2026-12-13T08:41:40.862Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/e5/3fa98e68d20fccc4547f65a5d38b5103d6842f7ca46848582533a42f2124/parsehub-2.4.10-py3-none-any.whl", hash = "sha256:42ac1a44d62d7eb99d8464b2765986313c0eb6df5ce9e4fa69f4203c2872f4bb", size = 158084, upload-time = "2026-12-12T17:53:36.184Z" },
+    { url = "https://files.pythonhosted.org/packages/06/59/eac308c0243a40ed1cab802b97f94891c8aa180ffbd521ea451415aaa47a/parsehub-2.4.11-py3-none-any.whl", hash = "sha256:71e3e00437e117baec08d27420dd107cd6dab6be77f7eb2498acb1deb311036c", size = 158411, upload-time = "2026-12-13T08:41:39.422Z" },
 ]
 
 [[package]]
@@ -1714,7 +1714,7 @@ requires-dist = [
     { name = "loguru", specifier = ">=0.6.0" },
     { name = "lxml-html-clean", specifier = ">=0.4.1" },
     { name = "markdown", specifier = ">=3.7" },
-    { name = "parsehub", specifier = ">=2.4.10" },
+    { name = "parsehub", specifier = ">=2.4.11" },
     { name = "pillow", specifier = ">=12.1.1" },
     { name = "pillow-heif", specifier = ">=1.1.1" },
     { name = "pydantic", specifier = ">=2.12.5" },
