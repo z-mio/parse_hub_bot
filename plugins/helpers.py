@@ -30,7 +30,7 @@ from pyrogram.types import (
 from i18n import t_
 from log import logger
 from repo.settings import SettingsConfig
-from utils.converter import clean_article_html
+from utils.converter import clean_article_html, convert_markdown_tables_to_pre
 from utils.ph import Telegraph
 
 logger = logger.bind(name="Helpers")
@@ -375,8 +375,8 @@ def replace_url(platform: Platform | None, v: str) -> str:
 async def create_richtext_telegraph(cli: Client, parse_result: RichTextParseResult) -> str:
     """将富文本解析结果转换为 Telegraph 页面，返回页面 URL"""
     logger.debug(f"富文本转 Telegraph: platform={parse_result.platform}, md_len={len(parse_result.markdown_content)}")
-    md = replace_url(parse_result.platform, parse_result.markdown_content)
-    html = clean_article_html(markdown(md))
+    md = convert_markdown_tables_to_pre(replace_url(parse_result.platform, parse_result.markdown_content))
+    html = clean_article_html(markdown(md, extensions=["fenced_code"]))
     return await create_telegraph_page(html, cli, parse_result)
 
 
