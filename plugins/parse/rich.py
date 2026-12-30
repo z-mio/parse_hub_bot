@@ -40,6 +40,7 @@ from utils.helpers import to_list
 
 # 实测一条富文本消息的幻灯片/拼图可容纳 50 个媒体
 RICH_MEDIA_LIMIT = 50
+RICH_TEXT_LIMIT = 32_768
 # 拼图布局下超过该数量的媒体折叠进详情块, 避免长帖刷屏
 COLLAGE_FOLD_THRESHOLD = 10
 
@@ -66,6 +67,7 @@ def rich_caption_blocks(
     """与常规解析同布局的 caption 块: 粗体标题+短正文 / 标题段 + 可折叠长文, ▎Source 超链接独立段"""
     blocks: list[InputRichBlock] = []
     content = (content or "").strip()
+    custom_content = _strip_markup(custom_content)
     show_desc = not config.hide_desc and bool(content)
     is_long = len(content) > 500 or len(content.splitlines()) > 10
 
@@ -77,11 +79,18 @@ def rich_caption_blocks(
     if head:
         blocks.append(InputRichBlockParagraph(head))  # type: ignore[arg-type]
     if show_desc and is_long:
-        if len(content) > 1000:
-            content = content[:900] + "......"
+        available = RICH_TEXT_LIMIT - len(custom_content)
+        if not config.hide_title and title:
+            available -= len(title)
+        if not config.hide_source:
+            available -= len("\n▎Source")
+        if not config.rich_slideshow:
+            available -= len(f"展开媒体 ({RICH_MEDIA_LIMIT})")
+        if len(content) > available:
+            content = content[: max(0, available - 1)] + "…"
         blocks.append(InputRichBlockExpandableBlockQuotation(content))  # type: ignore[arg-type]
     if custom_content:
-        blocks.append(InputRichBlockParagraph(_strip_markup(custom_content)))  # type: ignore[arg-type]
+        blocks.append(InputRichBlockParagraph(custom_content))  # type: ignore[arg-type]
     if not config.hide_source:
         source_runs: list[RichText | str] = [
             RichTextBold("▎"),  # type: ignore[arg-type]
